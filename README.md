@@ -6,8 +6,7 @@ no build step: every page is a ready-to-serve `index.html`.
 
 ## Preview locally
 
-Pages use root-relative links (`/about-us/`), so serve the folder rather than
-opening files directly:
+Serve the folder with any static server:
 
 ```bash
 python3 -m http.server 8080
@@ -17,8 +16,9 @@ Then open http://localhost:8080.
 
 ## Deploy
 
-Upload the whole folder to the web root of any static host (SiteGround, Netlify,
-Cloudflare Pages, GitHub Pages and so on). URLs match the old site
+Upload the whole folder to any static host (SiteGround, Netlify, Cloudflare Pages,
+GitHub Pages and so on). All links are relative, so it works at a domain root or in a
+sub-folder such as `https://carl641.github.io/wlv/`. URLs match the old site
 (`/about-us/`, `/catalog/rod/`, …), so existing links and search rankings carry over.
 Point the host's 404 page at `/404.html`.
 
@@ -42,7 +42,9 @@ Point the host's 404 page at `/404.html`.
 
 Each page holds its own copy of the header and footer between
 `<!-- partial:header -->` / `<!-- partial:footer -->` comments. Edit
-`partials/header.html` or `partials/footer.html`, then copy it to every page:
+`partials/header.html` or `partials/footer.html` (write links there as `/catalog/`),
+then run the script below. It copies the partials into every page and turns any
+`/...` link into the right relative path for that page:
 
 ```bash
 node tools/sync-partials.mjs
